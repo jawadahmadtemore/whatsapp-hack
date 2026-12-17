@@ -1,0 +1,20 @@
+services:
+  whatsapp-web-clone:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      HOST: "0.0.0.0"
+      PORT: "3000"
+      AUTO_OPEN: "0"
+      # REQUIRED online: set strong values in a .env file next to this file.
+      DASHBOARD_PASSWORD: "${DASHBOARD_PASSWORD:?set DASHBOARD_PASSWORD in .env}"
+      SESSION_SECRET: "${SESSION_SECRET:?set SESSION_SECRET in .env}"
+      API_KEY: "${API_KEY:-}"
+      WEBHOOK_URL: "${WEBHOOK_URL:-}"
+      WEBHOOK_SECRET: "${WEBHOOK_SECRET:-}"
+    volumes:
+      # The WhatsApp session MUST survive restarts. Never share .wa-auth.
+      - ./.wa-auth:/app/.wa-auth
+      - ./data:/app/data

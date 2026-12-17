@@ -1,0 +1,25 @@
+# Render blueprint — read DEPLOY.md first.
+# Free Render services sleep and have an ephemeral disk: the WhatsApp
+# session (.wa-auth) will be lost and you must link again. For a stable
+# online setup use a paid instance with a persistent disk, or a VPS.
+services:
+  - type: web
+    name: whatsapp-web-clone
+    runtime: node
+    plan: free
+    buildCommand: npm ci --omit=dev
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: HOST
+        value: 0.0.0.0
+      - key: AUTO_OPEN
+        value: "0"
+      - key: NODE_VERSION
+        value: "20"
+      - key: DASHBOARD_PASSWORD
+        generateValue: true
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: API_KEY
+        generateValue: true

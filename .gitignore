@@ -1,0 +1,11 @@
+node_modules/
+.wa-auth/
+.env
+data/store.json
+data/automation.json
+data/scheduled.json
+data/media/
+uploads/*
+!uploads/.gitkeep
+*.log
+__pycache__/

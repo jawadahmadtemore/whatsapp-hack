@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>WhatsApp Web Clone</title>
+<meta name="theme-color" content="#0b141a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%2325d366'/%3E%3Cpath d='M16 6a10 10 0 0 0-8.6 15L6 26l5.2-1.4A10 10 0 1 0 16 6z' fill='white'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css?v=3.2.0">
+</head>
+<body>
+
+<!-- ============ LINK SCREEN (whatsapp.com style) ============ -->
+<section id="linkScreen" class="link-screen">
+  <header class="site-nav">
+    <div class="site-logo">
+      <svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="15" fill="#25d366"/><path d="M16 6a10 10 0 0 0-8.6 15L6 26l5.2-1.4A10 10 0 1 0 16 6z" fill="#fff"/></svg>
+      <b>WhatsApp</b><span>Clone</span>
+    </div>
+    <nav class="site-links">
+      <a href="#features" data-i18n="navFeatures">Features</a>
+      <a href="#privacy" data-i18n="navPrivacy">Privacy</a>
+      <a href="#python" data-i18n="navPython">Python</a>
+      <a href="#help" data-i18n="navHelp">Help</a>
+    </nav>
+    <div class="site-actions">
+      <button id="linkLangBtn" class="nav-ghost" type="button">🌐 <span id="linkLangLabel">پښتو</span></button>
+      <button id="linkThemeBtn" class="nav-ghost" type="button">◐</button>
+      <a href="#linkCard" class="nav-cta" data-i18n="linkDevice">Link device</a>
+    </div>
+  </header>
+
+  <div class="hero">
+    <div class="link-brand">
+      <h1 data-i18n="heroTitle">Message privately. Chat freely.</h1>
+      <p data-i18n="heroSub">Your own WhatsApp dashboard running locally on your phone in Termux — with Python automation, scheduled messages and full control.</p>
+      <div class="hero-ctas">
+        <a href="#linkCard" class="pill-cta" data-i18n="linkDevice">Link device</a>
+        <a href="#features" class="pill-ghost" data-i18n="navFeatures">Features</a>
+      </div>
+      <div class="hero-bubbles" aria-hidden="true">
+        <div class="float-bubble in">Salam! 👋<span>09:41</span></div>
+        <div class="float-bubble out">Wa alaikum salam ✓✓<span>09:41</span></div>
+        <div class="float-bubble in small">🎤 0:12<span>09:42</span></div>
+      </div>
+      <div class="phone-mock" aria-hidden="true">
+        <div class="phone-notch"></div>
+        <div class="phone-head"><span class="phone-avatar">A</span><div><b>Ahmad</b><small>online</small></div><span class="phone-icons">📞 ⋮</span></div>
+        <div class="phone-body">
+          <div class="pm in">Salam! How are you?<span>09:41</span></div>
+          <div class="pm out">Wa alaikum salam, I am fine ✓✓<span>09:41</span></div>
+          <div class="pm in">🎤 Voice message · 0:12<span>09:42</span></div>
+          <div class="pm out">Great, talk soon ✓✓<span>09:42</span></div>
+        </div>
+        <div class="phone-composer"><span>Message</span><i>➤</i></div>
+      </div>
+      <ul class="feature-list">
+        <li><b>✓</b><span data-i18n="feat1">Real QR &amp; pairing-code login</span></li>
+        <li><b>✓</b><span data-i18n="feat2">Chats, media, voice, reactions &amp; replies</span></li>
+        <li><b>✓</b><span data-i18n="feat3">Auto-reply rules &amp; scheduled messages</span></li>
+        <li><b>✓</b><span data-i18n="feat4">Session stays on this device only</span></li>
+      </ul>
+    </div>
+
+    <div class="link-card" id="linkCard">
+      <div id="linkStatus" class="link-status"><span class="pulse-dot"></span><span id="linkStatusText">Starting connection…</span></div>
+      <div class="qr-box">
+        <img id="qrImage" alt="WhatsApp QR code" hidden>
+        <div id="qrPlaceholder" class="qr-placeholder">
+          <div class="spinner"></div>
+          <span data-i18n="waitingQr">Waiting for QR code…</span>
+        </div>
+      </div>
+      <ol class="link-steps">
+        <li data-i18n="step1">Open WhatsApp on your phone</li>
+        <li><span data-i18n="step2">Menu → Linked devices → Link a device</span></li>
+        <li data-i18n="step3">Point your phone at this QR code</li>
+      </ol>
+      <div class="divider"><span data-i18n="samePhone">Same phone? Use a pairing code</span></div>
+      <form id="pairingForm" class="pairing-form">
+        <input id="pairingPhone" type="tel" inputmode="tel" autocomplete="tel"
+               data-i18n-ph="phonePh" placeholder="Your number with country code, e.g. 9370…" required>
+        <button type="submit" id="pairingButton" data-i18n="getCode">Get pairing code</button>
+      </form>
+      <div id="pairingCode" class="pairing-code" hidden></div>
+      <p class="link-note" data-i18n="pairingHelp">In WhatsApp: Linked devices → Link a device → Link with phone number instead, then enter the code.</p>
+      <button id="linkReconnect" class="ghost-btn" type="button" data-i18n="reconnect">Reconnect</button>
+      <p class="link-warn" data-i18n="warn">Unofficial client (Baileys). Use only your own account, do not send spam. Never share the .wa-auth folder or QR screenshots.</p>
+    </div>
+  </div>
+
+  <section class="site-section" id="features">
+    <h2 data-i18n="featuresTitle">Everything you need to chat</h2>
+    <div class="feature-cards">
+      <article><div class="fc-icon">💬</div><h3 data-i18n="fc1t">Real chats</h3><p data-i18n="fc1">Text, photos, video, voice notes, documents, reactions and replies — in real time.</p></article>
+      <article><div class="fc-icon">⚡</div><h3 data-i18n="fc2t">Automation</h3><p data-i18n="fc2">Safe auto-reply and keyword rules, plus scheduled messages. No spam, no bulk sending.</p></article>
+      <article id="python"><div class="fc-icon">🐍</div><h3>Python</h3><p data-i18n="fc3">Control it from your Python programs with the included SDK and webhook bot.</p></article>
+    </div>
+  </section>
+
+  <section class="site-dark" id="privacy">
+    <h2 data-i18n="privacyTitle">Your session stays with you</h2>
+    <p data-i18n="privacyText">The dashboard runs locally in Termux and binds to localhost by default. Your WhatsApp session never leaves this device unless you choose to deploy it online with a strong password.</p>
+    <a href="#linkCard" class="pill-cta" data-i18n="linkDevice">Link device</a>
+  </section>
+
+  <footer class="site-footer" id="help">
+    <span>WhatsApp Web Clone · Termux · Node.js + Python</span>
+    <span data-i18n="footerNote">Not affiliated with WhatsApp or Meta.</span>
+  </footer>
+</section>
+
+<!-- ============ APP ============ -->
+<main id="app" class="app" hidden>
+  <nav class="rail" aria-label="Main">
+    <div class="rail-logo">
+      <svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="15" fill="#25d366"/><path d="M16 6a10 10 0 0 0-8.6 15L6 26l5.2-1.4A10 10 0 1 0 16 6z" fill="#fff"/></svg>
+    </div>
+    <button class="rail-btn active" id="railChats" title="Chats"><svg viewBox="0 0 24 24"><path d="M20 2H4a2 2 0 0 0-2 2v18l4-4h14a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2z"/></svg><span data-i18n="chats">Chats</span></button>
+    <button class="rail-btn" id="railAutomation" title="Automation"><svg viewBox="0 0 24 24"><path d="M13 2 4.5 12.5H11L9.5 22 19 10h-6.5L13 2z"/></svg><span data-i18n="automation">Auto</span></button>
+    <button class="rail-btn" id="railScheduled" title="Scheduled"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 10.6 4.2 2.5-.8 1.3L11 13.5V7h2v5.6z"/></svg><span data-i18n="scheduled">Later</span><i id="scheduledBadge" class="rail-badge" hidden>0</i></button>
+    <button class="rail-btn" id="railStats" title="Statistics"><svg viewBox="0 0 24 24"><path d="M4 20V10h3v10H4zm6.5 0V4h3v16h-3zM17 20v-7h3v7h-3z"/></svg><span data-i18n="stats">Stats</span></button>
+    <div class="rail-spacer"></div>
+    <button class="rail-btn" id="themeBtn" title="Theme"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 2v16a8 8 0 0 1 0-16z"/></svg><span data-i18n="theme">Theme</span></button>
+    <button class="rail-btn" id="langBtn" title="Language"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm6.9 6h-3.2a15.6 15.6 0 0 0-1.4-3.4A8 8 0 0 1 18.9 8zM12 4a14 14 0 0 1 1.9 4h-3.8A14 14 0 0 1 12 4zM4.3 14a8.2 8.2 0 0 1 0-4h3.6a16.7 16.7 0 0 0 0 4H4.3zm.8 2h3.2c.4 1.3.9 2.4 1.4 3.4A8 8 0 0 1 5.1 16zm3-8H5.1a8 8 0 0 1 4.6-3.4C9.2 5.6 8.7 6.7 8.3 8zM12 20a14 14 0 0 1-1.9-4h3.8A14 14 0 0 1 12 20zm2.3-.6c.5-1 1-2.1 1.4-3.4h3.2a8 8 0 0 1-4.6 3.4zm1.4-5.4a15.4 15.4 0 0 0 0-4h3.9a8.2 8.2 0 0 1 0 4h-3.9z"/></svg><span id="langLabel">پښتو</span></button>
+  </nav>
+
+  <aside id="sidebar" class="sidebar">
+    <header class="sidebar-header">
+      <div class="me">
+        <div class="avatar avatar-me" id="meAvatar"><span id="meInitial">?</span><img id="meAvatarImg" alt="" hidden><i class="online-dot" id="onlineDot"></i></div>
+        <div class="mobile-title">WhatsApp</div>
+        <div class="me-text">
+          <div id="meName" class="me-name">WhatsApp Pro</div>
+          <div id="connStatus" class="conn-status">Connected</div>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button id="newChatBtn" class="icon-btn" title="New chat" aria-label="New chat">
+          <svg viewBox="0 0 24 24"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>
+        </button>
+        <button id="menuBtn" class="icon-btn" title="Menu" aria-label="Menu">
+          <svg viewBox="0 0 24 24"><path d="M12 8a2 2 0 1 0 0-4 2 2 0 0 0 0 4zm0 2a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm0 6a2 2 0 1 0 0 4 2 2 0 0 0 0-4z"/></svg>
+        </button>
+        <div id="menu" class="menu" hidden>
+          <button id="menuAutomation" type="button">⚡ Automation</button>
+          <button id="menuScheduled" type="button">🕐 Scheduled</button>
+          <button id="menuStats" type="button">📊 Statistics</button>
+          <button id="menuTheme" type="button">◐ Theme</button>
+          <button id="menuLang" type="button">🌐 پښتو / English</button>
+          <button id="menuReconnect" type="button" data-i18n="reconnect">Reconnect</button>
+          <button id="menuExportAll" type="button" data-i18n="exportChat">Export chat</button>
+          <button id="menuLogout" type="button" class="danger" data-i18n="logout">Log out</button>
+        </div>
+      </div>
+    </header>
+
+    <div class="stats-strip" id="statsStrip">
+      <div class="stat-card"><b id="statChats">0</b><span data-i18n="chats">Chats</span></div>
+      <div class="stat-card"><b id="statUnread">0</b><span data-i18n="unread">Unread</span></div>
+      <div class="stat-card"><b id="statToday">0</b><span data-i18n="today">Today</span></div>
+    </div>
+
+    <div class="search-box">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 14h-.8l-.3-.3a6.5 6.5 0 1 0-.7.7l.3.3v.8L20 21.5 21.5 20 15.5 14zm-6 0a4.5 4.5 0 1 1 0-9 4.5 4.5 0 0 1 0 9z"/></svg>
+      <input id="searchInput" type="search" data-i18n-ph="searchPh" placeholder="Search chats…  (Ctrl+K)" autocomplete="off">
+    </div>
+
+    <div class="filter-chips" id="filterChips">
+      <button type="button" data-filter="all" class="active" data-i18n="all">All</button>
+      <button type="button" data-filter="unread" data-i18n="unread">Unread</button>
+      <button type="button" data-filter="favorites">Favorites</button>
+      <button type="button" data-filter="groups" data-i18n="groups">Groups</button>
+      <button type="button" data-filter="archived" data-i18n="archived">Archived</button>
+    </div>
+
+    <div id="chatList" class="chat-list" role="list"></div>
+    <div id="chatListEmpty" class="empty-note" hidden>
+      <div class="empty-art">💬</div>
+      <span data-i18n="noChats">No chats here yet. Start a new chat with the + button.</span>
+    </div>
+  </aside>
+  <button id="fabNewChat" class="fab" type="button" aria-label="New chat"><svg viewBox="0 0 24 24"><path d="M20 2H4a2 2 0 0 0-2 2v18l4-4h14a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2zm-9 9H7V9h4v2zm6 0h-4V9h4v2z"/></svg></button>
+
+  <section id="chatPane" class="chat-pane">
+    <div id="welcome" class="welcome">
+      <div class="welcome-card">
+        <div class="welcome-logo">
+          <svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="15" fill="#25d366"/><path d="M16 6a10 10 0 0 0-8.6 15L6 26l5.2-1.4A10 10 0 1 0 16 6z" fill="#fff"/></svg>
+        </div>
+        <h2>WhatsApp Web Clone <em>Pro</em></h2>
+        <p data-i18n="welcomeText">Select a chat to start messaging. Reactions, replies, voice notes, scheduling and automation are built in.</p>
+        <button id="welcomeNewChat" class="pill-cta" type="button" data-i18n="newChat">New chat</button>
+        <div class="welcome-stats" id="welcomeStats"></div>
+        <div class="shortcuts">
+          <span><kbd>Ctrl</kbd>+<kbd>K</kbd> <span data-i18n="search">Search</span></span>
+          <span><kbd>Enter</kbd> <span data-i18n="send">Send</span></span>
+          <span><kbd>Shift</kbd>+<kbd>Enter</kbd> <span data-i18n="newLine">New line</span></span>
+        </div>
+      </div>
+    </div>
+
+    <div id="conversation" class="conversation" hidden>
+      <header class="chat-header">
+        <button id="backBtn" class="icon-btn back-btn" aria-label="Back">
+          <svg viewBox="0 0 24 24"><path d="M20 11H7.8l5.6-5.6L12 4l-8 8 8 8 1.4-1.4L7.8 13H20v-2z"/></svg>
+        </button>
+        <button id="chatTitleBtn" class="chat-title-btn" type="button">
+          <span class="avatar" id="chatAvatar"><span id="chatInitial">?</span><img id="chatAvatarImg" alt="" hidden></span>
+          <span class="chat-title">
+            <span id="chatName" class="chat-name">Chat</span>
+            <span id="chatPresence" class="chat-presence"></span>
+          </span>
+        </button>
+        <div class="header-actions">
+          <button id="chatSearchBtn" class="icon-btn" title="Search in chat"><svg viewBox="0 0 24 24"><path d="M15.5 14h-.8l-.3-.3a6.5 6.5 0 1 0-.7.7l.3.3v.8L20 21.5 21.5 20 15.5 14zm-6 0a4.5 4.5 0 1 1 0-9 4.5 4.5 0 0 1 0 9z"/></svg></button>
+          <button id="scheduleBtn" class="icon-btn" title="Schedule message"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 10.6 4.2 2.5-.8 1.3L11 13.5V7h2v5.6z"/></svg></button>
+          <button id="infoBtn" class="icon-btn" title="Contact info"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg></button>
+        </div>
+      </header>
+
+      <div id="inChatSearch" class="inchat-search" hidden>
+        <input id="inChatSearchInput" type="search" data-i18n-ph="searchInChat" placeholder="Search in this chat…">
+        <span id="inChatSearchCount"></span>
+        <button id="inChatSearchClose" class="icon-btn" type="button">✕</button>
+      </div>
+
+      <div id="messages" class="messages"></div>
+      <button id="scrollDownBtn" class="scroll-down" type="button" hidden>↓</button>
+
+      <div id="replyBar" class="reply-bar" hidden>
+        <div class="reply-bar-text"><b data-i18n="replyingTo">Replying to</b><span id="replyBarPreview"></span></div>
+        <button id="replyBarClose" class="icon-btn" type="button">✕</button>
+      </div>
+
+      <div id="emojiPanel" class="emoji-panel" hidden></div>
+
+      <form id="composer" class="composer">
+        <button id="emojiBtn" class="icon-btn" type="button" title="Emoji" aria-label="Emoji">
+          <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zM8.5 9A1.5 1.5 0 1 1 10 10.5 1.5 1.5 0 0 1 8.5 9zm7 0A1.5 1.5 0 1 1 17 10.5 1.5 1.5 0 0 1 15.5 9zM12 18a5 5 0 0 1-4.3-2.5l1.7-1A3 3 0 0 0 12 16a3 3 0 0 0 2.6-1.5l1.7 1A5 5 0 0 1 12 18z"/></svg>
+        </button>
+        <label class="icon-btn attach-btn" title="Attach file" aria-label="Attach file">
+          <svg viewBox="0 0 24 24"><path d="M16.5 6.5 8 15a3.5 3.5 0 0 0 5 5l8.5-8.5a5.5 5.5 0 0 0-7.8-7.8L5.2 12.2a7.5 7.5 0 0 0 10.6 10.6l7.7-7.7-1.4-1.4-7.7 7.7a5.5 5.5 0 0 1-7.8-7.8l8.5-8.5a3.5 3.5 0 0 1 5 5L13 19a1.5 1.5 0 0 1-2.1-2.1l7.4-7.4-1.4-1.4-7.4 7.4a3.5 3.5 0 0 0 5 5l8.5-8.5a5.5 5.5 0 0 0-7.8-7.8l-1.7 1.7z"/></svg>
+          <input id="fileInput" type="file" hidden>
+        </label>
+        <div id="fileChip" class="file-chip" hidden>
+          <span id="fileChipName"></span>
+          <button type="button" id="fileChipRemove" aria-label="Remove file">✕</button>
+        </div>
+        <div id="recordingBar" class="recording-bar" hidden>
+          <span class="rec-dot"></span><span id="recordingTime">0:00</span>
+          <button type="button" id="recordingCancel" class="ghost-btn small" data-i18n="cancel">Cancel</button>
+        </div>
+        <textarea id="messageInput" rows="1" data-i18n-ph="typeMessage" placeholder="Type a message" autocomplete="off"></textarea>
+        <button id="micBtn" class="send-btn mic" type="button" aria-label="Voice message">
+          <svg viewBox="0 0 24 24"><path d="M12 14a3 3 0 0 0 3-3V6a3 3 0 1 0-6 0v5a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.9V21h2v-3.1A7 7 0 0 0 19 11h-2z"/></svg>
+        </button>
+        <button id="sendBtn" class="send-btn" type="submit" aria-label="Send" hidden>
+          <svg viewBox="0 0 24 24"><path d="M3.4 20.4 21.8 12 3.4 3.6l-.01 6.53L14 12 3.39 13.87z"/></svg>
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <aside id="infoPanel" class="info-panel" hidden>
+    <header>
+      <button id="infoClose" class="icon-btn" type="button">✕</button>
+      <h3 data-i18n="contactInfo">Contact info</h3>
+    </header>
+    <div class="info-body">
+      <div class="avatar avatar-xl" id="infoAvatar"><span id="infoInitial">?</span><img id="infoAvatarImg" alt="" hidden></div>
+      <h4 id="infoName">—</h4>
+      <p id="infoSub" class="info-sub"></p>
+      <p id="infoAbout" class="info-about"></p>
+      <div class="info-actions">
+        <button id="infoPin" class="chip-btn" type="button">📌 <span data-i18n="pin">Pin</span></button>
+        <button id="infoMute" class="chip-btn" type="button">🔕 <span data-i18n="mute">Mute</span></button>
+        <button id="infoArchive" class="chip-btn" type="button">🗄 <span data-i18n="archive">Archive</span></button>
+      </div>
+      <h5 data-i18n="media">Media</h5>
+      <div id="infoMedia" class="info-media"></div>
+      <h5 data-i18n="exportChat">Export chat</h5>
+      <div class="info-actions">
+        <a id="exportTxt" class="chip-btn" href="#" download>TXT</a>
+        <a id="exportJson" class="chip-btn" href="#" download>JSON</a>
+      </div>
+    </div>
+  </aside>
+</main>
+
+<div id="contextMenu" class="context-menu" hidden></div>
+
+<div id="dialogBackdrop" class="dialog-backdrop" hidden>
+  <div class="dialog" role="dialog" aria-modal="true">
+    <h3 id="dialogTitle">Dialog</h3>
+    <div id="dialogBody"></div>
+    <div class="dialog-actions">
+      <button id="dialogCancel" class="ghost-btn" type="button" data-i18n="cancel">Cancel</button>
+      <button id="dialogOk" class="primary-btn" type="button">OK</button>
+    </div>
+  </div>
+</div>
+<div id="toast" class="toast" hidden></div>
+
+<script src="/socket.io/socket.io.js"></script>
+<script src="app.js?v=3.2.0"></script>
+</body>
+</html>
