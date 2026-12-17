@@ -1,10 +1,10 @@
 #!/data/data/com.termux/files/usr/bin/bash
-# WhatsApp Web Clone — Termux installer
+# whatsapp-hack — installer
 set -e
 cd "$(dirname "$0")"
 
 echo "==============================================="
-echo " WhatsApp Web Clone — installation"
+echo " whatsapp-hack — installation"
 echo "==============================================="
 
 if command -v pkg >/dev/null 2>&1; then

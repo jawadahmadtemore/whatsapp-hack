@@ -4,7 +4,7 @@
 # online setup use a paid instance with a persistent disk, or a VPS.
 services:
   - type: web
-    name: whatsapp-web-clone
+    name: whatsapp-hack
     runtime: node
     plan: free
     buildCommand: npm ci --omit=dev

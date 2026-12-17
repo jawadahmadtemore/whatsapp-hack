@@ -1,4 +1,4 @@
-# د WhatsApp Web Clone Pro لارښود (پښتو)
+# whatsapp-hack — پښتو لارښود
 
 دا پروګرام ستاسو په Android موبایل کې په **Termux** کې چلېږي او ستاسو خپل
 WhatsApp حساب د QR کوډ یا Pairing Code په واسطه ورسره نښلوي. بیا په Chrome
@@ -18,8 +18,8 @@ pkg update && pkg upgrade -y
 pkg install nodejs git unzip -y
 termux-setup-storage
 cd ~
-unzip -o ~/storage/downloads/WHATSAPP-WEB-CLONE-v3.2.0.zip
-cd whatsapp-web-clone
+unzip -o ~/storage/downloads/whatsapp-hack-v3.3.0.zip
+cd whatsapp-hack
 npm install
 npm start
 ```
@@ -48,7 +48,7 @@ npm start
 ## هر ځل چلول
 
 ```bash
-cd ~/whatsapp-web-clone
+cd ~/whatsapp-hack
 npm start
 ```
 
@@ -84,7 +84,7 @@ Android کله ناکله Termux په شالید کې بندوي. د ثابتې 
   تاریخچه له منځه ځي.
 
 
-## نوي پرمختللي امکانات (v3.2.0)
+## نوي پرمختللي امکانات (v3.3.0)
 
 - تیاره/روښانه بڼه (Theme) او پښتو/English ژبه (RTL)
 - چټونه: ټول، نالوستل شوي، ګروپونه، ارشیف؛ پن، چوپ او ارشیف کول

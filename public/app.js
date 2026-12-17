@@ -1,5 +1,5 @@
 'use strict';
-/* WhatsApp Web Clone Pro dashboard */
+/* whatsapp-hack dashboard */
 const $ = (id) => document.getElementById(id);
 
 const urlToken = new URLSearchParams(location.search).get('token');

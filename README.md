@@ -1,4 +1,4 @@
-# WhatsApp Web Clone Pro — Android Termux
+# whatsapp-hack
 
 A local WhatsApp Web-style dashboard and automation server that runs **on your
 Android phone in Termux**. It links your own WhatsApp account as a companion
@@ -24,7 +24,7 @@ WhatsApp Web-style interface at `http://localhost:3000`.
 - Connection status, automatic reconnection, logout & reconnect
 - Persistent session (`.wa-auth/`) and local chat history (`data/`)
 - Optional safe auto-reply (off by default, per-person cooldown, no groups)
-- **v3.2.0:** home screen designed like the original WhatsApp (Android style
+- **v3.3.0:** home screen designed like the original WhatsApp (Android style
   on mobile, WhatsApp Web style on desktop), Python SDK + webhook, password
   login and Docker/Render files for going online later (see DEPLOY.md)
 - Dark/light themes, English/Pashto RTL interface, filter chips
@@ -43,8 +43,8 @@ pkg update && pkg upgrade -y
 pkg install nodejs git unzip -y
 termux-setup-storage
 cd ~
-unzip -o ~/storage/downloads/WHATSAPP-WEB-CLONE-v3.2.0.zip
-cd whatsapp-web-clone
+unzip -o ~/storage/downloads/whatsapp-hack-v3.3.0.zip
+cd whatsapp-hack
 npm install
 npm start
 ```
@@ -134,7 +134,7 @@ before deploying anywhere.
 ## Project structure
 
 ```
-whatsapp-web-clone/
+whatsapp-hack/
 ├── src/
 │   ├── server.js      Express + Socket.IO + REST API
 │   ├── whatsapp.js    Baileys connection, QR, pairing, send/receive, media

@@ -69,7 +69,7 @@ function authOk(req) {
 }
 
 app.get('/health', (req, res) => {
-  res.json({ ok: true, version: '3.2.0', whatsapp: whatsapp.state });
+  res.json({ ok: true, version: '3.3.0', whatsapp: whatsapp.state });
 });
 
 app.get('/login', (req, res) => {
@@ -81,7 +81,7 @@ app.get('/login', (req, res) => {
 input{width:100%;padding:12px;border:1px solid #d1d7db;border-radius:8px;box-sizing:border-box;margin:14px 0}
 button{width:100%;padding:12px;border:0;border-radius:8px;background:#00a884;color:#fff;font-weight:700}
 .err{color:#d32f2f;font-size:14px}</style></head><body>
-<form class="card" method="post" action="/login"><h2>WhatsApp Web Clone</h2>
+<form class="card" method="post" action="/login"><h2>whatsapp-hack</h2>
 <p>Enter the dashboard password.</p>${req.query.error ? '<p class="err">Wrong password.</p>' : ''}
 <input type="password" name="password" required autofocus autocomplete="current-password">
 <button type="submit">Log in</button></form></body></html>`);
@@ -147,7 +147,7 @@ function requireJid(value) {
 }
 
 app.get('/api/status', (req, res) => {
-  res.json({ ...whatsapp.status(), version: '3.2.0' });
+  res.json({ ...whatsapp.status(), version: '3.3.0' });
 });
 
 app.get('/api/chats', (req, res) => {
@@ -425,7 +425,7 @@ function openInChrome(url) {
 server.listen(config.port, config.host, () => {
   const url = `http://localhost:${config.port}`;
   console.log('==============================================');
-  console.log(' WhatsApp Web Clone (Termux) v3.2.0');
+  console.log(' whatsapp-hack v3.3.0');
   console.log(` Dashboard: ${url}`);
   console.log(' Keep this Termux session running.');
   console.log(' Press Ctrl+C to stop.');

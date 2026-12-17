@@ -8,4 +8,3 @@ data/media/
 uploads/*
 !uploads/.gitkeep
 *.log
-__pycache__/

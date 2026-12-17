@@ -1,7 +1,7 @@
 {
-  "name": "whatsapp-web-clone-termux",
-  "version": "3.2.0",
-  "description": "Local WhatsApp Web-style dashboard and automation server for Android Termux (Node.js, Express, Socket.IO, Baileys)",
+  "name": "whatsapp-hack",
+  "version": "3.3.0",
+  "description": "whatsapp-hack: local WhatsApp dashboard and automation server for Android Termux (Node.js, Baileys, Python SDK).",
   "type": "commonjs",
   "main": "src/server.js",
   "engines": {

@@ -1,4 +1,4 @@
-"""Python client for the WhatsApp Web Clone server.
+"""Python client for the whatsapp-hack server.
 
 The WhatsApp connection itself runs in Node.js (Baileys) because that is the
 library that works reliably in Android Termux. This client lets your Python

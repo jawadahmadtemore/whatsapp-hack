@@ -1,5 +1,5 @@
 services:
-  whatsapp-web-clone:
+  whatsapp-hack:
     build: .
     restart: unless-stopped
     ports:
